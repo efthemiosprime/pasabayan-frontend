@@ -380,6 +380,10 @@ a:hover{color:var(--info);text-decoration:underline}
 .lede{font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:var(--text-secondary);margin:0;text-wrap:pretty}
 .sec{padding-block:clamp(64px,8vw,120px)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(24px,4vw,64px)}
+/* Six cards: 3, 2 or 1 columns always fill the last row. An empty cell would show the divider background. */
+.trustGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+@media (max-width:1000px){.trustGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trustGrid{grid-template-columns:minmax(0,1fr)}}
 .journey{display:grid;grid-template-columns:1fr minmax(320px,440px);gap:clamp(24px,5vw,72px);align-items:center;height:100%}
 @media (max-width:1000px){.heroGrid{grid-template-columns:1fr!important}}
 .card{background:var(--surface-card);border:1px solid var(--border);border-radius:16px}
@@ -402,6 +406,7 @@ html{scroll-behavior:smooth}
 [id]{scroll-margin-top:76px}
 a.plain,a.plain:hover{text-decoration:none}
 a.btnk,a.btnk:hover{color:#fff}
+a.btng,a.btng:hover{color:var(--text-primary)}
 .navLink{font:var(--weight-medium) 14.5px var(--font-system);color:var(--text-secondary)}
 .navLink:hover{color:var(--text-primary)}
 .btnk:disabled{opacity:.6;cursor:default}

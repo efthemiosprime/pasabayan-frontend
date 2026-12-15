@@ -5,9 +5,11 @@ import { Phone } from "./phone.jsx";
 import { HeroDemo } from "./heroDemo.jsx";
 import { HeroSearch, useListingSearch } from "./heroSearch.jsx";
 import { HeroSearchResults } from "./heroSearchResults.jsx";
+import { WEB_APP_URL, MARKET_URL, MARKET_SELL_URL, BUG_REPORT_URL, EARLY_ACCESS_NOTICE } from "./links.js";
+import { EarlyAccessNotice } from "./startNow.jsx";
 
 export function SiteNav() {
-  const links = [["How it works", "#how-it-works"], ["Why Pasabayan", "#why"], ["For senders", "#app"], ["For carriers", "#carriers"], ["Trust & safety", "#trust"]];
+  const links = [["How it works", "#how-it-works"], ["Why Pasabayan", "#why"], ["For senders", "#app"], ["For carriers", "#carriers"], ["Trust & safety", "#trust"], ["Market", MARKET_URL]];
   return (
     <nav style={{ position: "sticky", top: 0, zIndex: 40, background: "rgba(255,255,255,.82)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", borderBottom: "1px solid var(--border)" }}>
       <div className="wrap" style={{ display: "flex", alignItems: "center", gap: 20, height: "var(--site-nav-h)" }}>
@@ -17,7 +19,7 @@ export function SiteNav() {
         <div className="navLinks" style={{ flex: 1, display: "flex", gap: 22, marginLeft: 18 }}>
           {links.map(([l, href]) => <a key={l} href={href} className="plain navLink">{l}</a>)}
         </div>
-        <a href="#notify" className="btnk plain" style={{ height: 42, padding: "0 18px", fontSize: 14.5, whiteSpace: "nowrap", flex: "none", marginLeft: "auto" }}>Get notified</a>
+        <a href={WEB_APP_URL} className="btnk plain" style={{ height: 42, padding: "0 18px", fontSize: 14.5, whiteSpace: "nowrap", flex: "none", marginLeft: "auto" }}>Open web app</a>
       </div>
     </nav>
   );
@@ -46,6 +48,11 @@ export function Hero({ scale }) {
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 18, font: "var(--weight-medium) 13.5px var(--font-system)", color: "var(--text-secondary)" }}>
             <span>Packages</span><span>·</span><span>Grocery</span><span>·</span><span>Pharmacy</span><span>·</span><span>Food delivery</span><span>·</span><span>General errands</span>
           </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 26 }}>
+            <a href={WEB_APP_URL} className="btnk plain">Open the web app<Icon name="arrow-right" size={17} /></a>
+            <a href={MARKET_URL} className="btng plain">Visit the Market</a>
+          </div>
+          <p style={{ margin: "12px 0 0", font: "var(--weight-regular) 13.5px/1.5 var(--font-system)", color: "var(--text-secondary)" }}>In early access. Works in your browser while we finish the native app.</p>
         </div>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <Phone scale={scale}><HeroDemo /></Phone>
@@ -129,7 +136,7 @@ export function Trust() {
       <div className="eyebrow">Trust &amp; safety</div>
       <h2 className="h2" style={{ marginTop: 14, maxWidth: "24ch" }}>Built for Trust &amp; Safety</h2>
       <p className="lede" style={{ marginTop: 18, maxWidth: "56ch" }}>Every delivery is backed by safeguards an informal arrangement can't give you.</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(280px,100%),1fr))", gap: 1, marginTop: 40, background: "var(--border)", border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden" }}>
+      <div className="trustGrid" style={{ marginTop: 40, background: "var(--border)", border: "1px solid var(--border)", borderRadius: 20, overflow: "hidden" }}>
         {items.map(([ic, t, b]) => (
           <div key={t} style={{ background: "var(--background)", padding: "clamp(20px,2.4vw,30px)" }}>
             <Icon name={ic} size={22} color="var(--info)" />
@@ -234,7 +241,8 @@ export function EarningsSim() {
               </div>
             ))}
           </div>
-          <a href="#notify" className="btnk plain" style={{ width: "100%", marginTop: 24, justifyContent: "center" }}>Post a trip</a>
+          <a href={WEB_APP_URL} className="btnk plain" style={{ width: "100%", marginTop: 24, justifyContent: "center" }}>Post a trip on the web app</a>
+          <EarlyAccessNotice style={{ marginTop: 14 }} />
         </div>
       </div>
     </div>
@@ -243,12 +251,16 @@ export function EarningsSim() {
 
 export function Faq() {
   const qs = [
+    ["Can I use Pasabayan now?", <>Yes, in early access. Open the <a href={WEB_APP_URL}>web app</a> in your browser and sign in with Google or Facebook. The native app is still being built; <a href="#notify">leave your email</a> and we'll tell you when it's out.</>],
+    ["Is real money involved during early access?", EARLY_ACCESS_NOTICE && "Not yet. Payments run in test mode: nothing is charged to senders or buyers, and nothing is paid out to carriers or sellers. Please don't hand over anything valuable or carry for pay until we announce that payments are live."],
+    ["I found a bug. Where do I report it?", <>Use our <a href={BUG_REPORT_URL} target="_blank" rel="noopener noreferrer">bug report form</a>. For help with an account or a delivery, email <a href="mailto:support@pasabayan.com">support@pasabayan.com</a>.</>],
+    ["What is Pasabayan Market?", <>An online market of local restaurants, stores and individual sellers, at <a href={MARKET_URL}>market.pasabayan.com</a>. Orders are delivered by Pasabayan carriers. Want to sell? <a href={MARKET_SELL_URL}>Apply here</a>; our team reviews every application.</>],
     ["How does payment work?", "You pay when a booking is confirmed. Pasabayan holds the funds in escrow and releases them to the carrier only after the delivery code is confirmed. Eligible cancellations are refunded."],
     ["How do I get verified?", "Verification happens in tiers: email, then phone, with an optional government-ID review. Higher tiers get a premium badge and priority in search results."],
     ["What are handoff codes?", "Every pickup and delivery is sealed with a one-time code shared between sender and carrier. No matching code, no handoff — so there's always proof it happened."],
     ["Can I send errands instead of packages?", "Yes. Alongside packages you can request grocery, pharmacy, food delivery or general errands. Carriers submit receipts and expenses in-chat for your approval."],
     ["What happens if something goes wrong?", "Open the payment details to request a refund. Structured refund and dispute resolution gives you a clear path to recourse, with our team reviewing the case."],
-  ];
+  ].filter(([, answer]) => answer);
   return (
     <div id="faq" className="wrap sec">
       <div className="eyebrow">FAQ</div>
@@ -280,7 +292,7 @@ function WaitlistForm() {
       });
       const data = await res.json();
       if (res.ok) {
-        setState({ status: "done", message: data.message || "Thanks for signing up! We'll notify you as soon as Pasabayan is ready to launch." });
+        setState({ status: "done", message: data.message || "Thanks for signing up! We'll email you when the native app is ready." });
       } else {
         setState({ status: "error", message: data.message || data.errors?.email?.[0] || "Something went wrong." });
       }
@@ -322,13 +334,17 @@ export function SiteFooter() {
   return (
     <footer id="notify" style={{ background: "var(--primary)", color: "#fff" }}>
       <div className="wrap" style={{ paddingBlock: "clamp(56px,7vw,96px)" }}>
-        <h2 className="h2" style={{ maxWidth: "22ch" }}>Be the first to know.</h2>
-        <p style={{ font: "var(--weight-regular) 17px/1.5 var(--font-system)", color: "rgba(255,255,255,.72)", marginTop: 16, maxWidth: "46ch" }}>Pasabayan is launching soon. Sign up to get notified when the app is available.</p>
+        <h2 className="h2" style={{ maxWidth: "22ch" }}>Get the native app first.</h2>
+        <p style={{ font: "var(--weight-regular) 17px/1.5 var(--font-system)", color: "rgba(255,255,255,.72)", marginTop: 16, maxWidth: "46ch" }}>It's still being built. Leave your email and we'll tell you when it's ready. Until then, use the web app.</p>
         <WaitlistForm />
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between", alignItems: "center", marginTop: "clamp(48px,6vw,80px)", paddingTop: 24, borderTop: "1px solid rgba(255,255,255,.18)", font: "var(--weight-regular) 13.5px var(--font-system)", color: "rgba(255,255,255,.62)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 20px", justifyContent: "space-between", alignItems: "center", marginTop: "clamp(48px,6vw,80px)", paddingTop: 24, borderTop: "1px solid rgba(255,255,255,.18)", font: "var(--weight-regular) 13.5px var(--font-system)", color: "rgba(255,255,255,.62)" }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 9, color: "#fff", font: "var(--weight-bold) 17px var(--font-system)", letterSpacing: "-.03em" }}>
             <img src="/logo-white.svg" alt="" style={{ height: 22, width: "auto" }} />Pasabayan
           </span>
+          <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 16 }}>
+            {[["Web app", WEB_APP_URL], ["Market", MARKET_URL], ["Sell", MARKET_SELL_URL], ["Support", "/support/"], ["Report a bug", BUG_REPORT_URL]].map(([label, href]) => <a key={label} href={href} style={{ color: "#fff" }}>{label}</a>)}
+          </span>
+          <span aria-hidden="true" style={{ flexBasis: "100%", height: 0 }} />
           <span>Connecting senders with travelers, one package at a time.</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
             © 2026 Pasabayan. All rights reserved.
