@@ -1,6 +1,7 @@
 /* Results under the hero search. Renders only fields from the website-search contract. */
 import { forwardRef } from "react";
 import { Icon } from "./Icon.jsx";
+import { WEB_APP_URL } from "./links.js";
 import { MetaPair, MetaCell, APill, A_PRICE, A_META } from "./appKit.jsx";
 
 const NOUN = { trips: ["carrier", "carriers"], packages: ["package", "packages"] };
@@ -75,8 +76,8 @@ function CardShell({ children, person }) {
       {children}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, borderTop: "1px solid var(--border)", paddingTop: 12, marginTop: "auto" }}>
         <Person p={person} />
-        <a href="#notify" className="plain" style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 4, font: "var(--weight-semibold) 13.5px var(--font-system)" }}>
-          Get notified<Icon name="chevron-right" size={14} />
+        <a href={WEB_APP_URL} className="plain" style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 4, font: "var(--weight-semibold) 13.5px var(--font-system)" }}>
+          Open web app<Icon name="chevron-right" size={14} />
         </a>
       </div>
     </article>
@@ -192,8 +193,8 @@ export const HeroSearchResults = forwardRef(function HeroSearchResults({ state, 
     const Card = type === "packages" ? PackageCard : TripCard;
     body = results.length === 0 ? (
       <Notice icon="search" title={type === "packages" ? "No open packages on this route yet" : "No carriers on this route yet"}>
-        <p style={{ margin: "4px 0 12px", font: "var(--weight-regular) 14.5px/1.45 var(--font-system)", color: "var(--text-secondary)" }}>Get notified when one is posted on this route.</p>
-        <a href="#notify" className="btnk plain" style={{ height: 40, padding: "0 16px", fontSize: 14.5 }}><Icon name="bell" size={16} />Get notified</a>
+        <p style={{ margin: "4px 0 12px", font: "var(--weight-regular) 14.5px/1.45 var(--font-system)", color: "var(--text-secondary)" }}>{type === "packages" ? "Heading this way? Post your trip on the web app so senders can find you." : "Post your package on the web app and carriers heading that way can offer to take it."}</p>
+        <a href={WEB_APP_URL} className="btnk plain" style={{ height: 40, padding: "0 16px", fontSize: 14.5 }}>{type === "packages" ? "Post a trip" : "Post a package"}<Icon name="arrow-right" size={16} /></a>
       </Notice>
     ) : (
       <>
@@ -205,7 +206,7 @@ export const HeroSearchResults = forwardRef(function HeroSearchResults({ state, 
         </div>
         {state.data.has_more && (
           <div style={{ marginTop: 14, textAlign: "center", font: "var(--weight-medium) 14.5px var(--font-system)", color: "var(--text-secondary)" }}>
-            More on the app — <a href="#notify">Get notified</a>
+            More on the web app — <a href={WEB_APP_URL}>Open it</a>
           </div>
         )}
       </>

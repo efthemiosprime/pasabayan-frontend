@@ -3,6 +3,7 @@ import { Fragment, useRef, useState } from "react";
 import { Phone, useScrollSteps, usePhoneScale, useIsNarrow } from "./phone.jsx";
 import { CreateWizard, ExploreCarriers, ExplorePackages } from "./screensA.jsx";
 import { MatchesScreen, BookingDetail, ChatScreen, PackagesScreen, TripsScreen, ProfileScreen } from "./screensB.jsx";
+import { StartNow } from "./startNow.jsx";
 import { SiteNav, Hero, Comparison, EarningsSim, SendRules, Trust, Faq, SiteFooter } from "./sections.jsx";
 
 export const JOURNEY = [
@@ -164,6 +165,7 @@ export function Site() {
       <main>
       <Hero scale={heroScale} />
       {/* <PopularRoutes /> hidden until there is real route data. */}
+      <StartNow />
       <Journey />
       <TabTour />
       <Comparison />
